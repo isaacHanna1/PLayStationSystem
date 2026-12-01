@@ -5,10 +5,10 @@
  */
 package classes;
 
-import java.io.File;
 import java.io.IOException;
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
+import java.time.Duration;
 import java.time.LocalTime;
 import java.time.format.DateTimeFormatter;
 import java.util.Date;
@@ -34,16 +34,12 @@ import javafx.scene.text.FontWeight;
 import javafx.stage.Popup;
 import javafx.stage.Screen;
 import javafx.stage.Stage;
-import javax.sound.sampled.AudioFormat;
-import javax.sound.sampled.AudioInputStream;
-import javax.sound.sampled.AudioSystem;
 import javax.sound.sampled.Clip;
-import javax.sound.sampled.DataLine;
 import javax.sound.sampled.LineEvent;
 import javax.sound.sampled.LineListener;
 import javax.sound.sampled.LineUnavailableException;
 import javax.sound.sampled.UnsupportedAudioFileException;
-import playstation.contollerOfcontrol;
+import playstation.controller.contollerOfcontrol;
 import playstation.dataBase;
 
 /**
@@ -59,14 +55,17 @@ public class RunningDevice implements LineListener{
     private int isRunning ;
     int seccond ;
     boolean playCompleted;
+    boolean notifiedFlag;
     public RunningDevice(int deviceID, String deviceName, String startTime, String endTime ) {
-        this.deviceID = deviceID;
-        this.deviceName = deviceName;
-        this.startTime = startTime;
-        this.endTime = endTime;
-        this.isRunning = 1;
-        seccond = 0 ;
+        this.deviceID           = deviceID;
+        this.deviceName        = deviceName;
+        this.startTime          = startTime;
+        this.endTime             = endTime;
+        this.isRunning          = 1;
+        seccond                     = 0 ;
+        notifiedFlag             = false;
     }
+    
 
     public int getDeviceID() {
         return deviceID;
@@ -108,172 +107,96 @@ public class RunningDevice implements LineListener{
         this.isRunning = isRunning;
     }
 
-
-        public float[] getDifferenceBetweenTwoTime(String time1, String time2) {
-
-        float[] times = new float[3];
-        
-        
-        SimpleDateFormat sdf
-                = new SimpleDateFormat(
-                        "HH:mm:ss"); 
-
-        Date d1;
-        Date d2;
-        
-        try {
-            
-            String split1 = time1.substring(0, 2);
-            String split2 = time2.substring(0, 2);
-            
-            int split1ToInteger =  Integer.parseInt(split1);
-            int split2ToInteger =  Integer.parseInt(split2);
-            if(split1ToInteger>split2ToInteger){
-            split1ToInteger = split1ToInteger -12 ;
-            split2ToInteger = split2ToInteger +12 ;
-            time1 = split1ToInteger+""+time1.substring(2,7);
-            time2 = split2ToInteger+""+time2.substring(2,7);
-            
-            }
-            d1 = sdf.parse(time1);
-            d2 = sdf.parse(time2);
-            long diff = d2.getTime() - d1.getTime();
-            long diffSeconds = diff / 1000 % 60;
-            long diffMinutes = diff / (60 * 1000) % 60;
-            long diffHours = diff / (60 * 60 * 1000) % 24;
-            long diffDays = diff / (24 * 60 * 60 * 1000);
-
-            times[1] = diffHours;
-            times[0] = diffMinutes;
-            times[2] = diffSeconds;
-        
-        } catch (ParseException ex) {
-            dataBase.showMessageJOP(ex.getMessage());
-        }
-            
-       
-        return times;
-        }
-        
-        
-    
-    public void changeTimeEverySecond(String deviceName , Label timeLabel ){   
-        DateTimeFormatter dtf = DateTimeFormatter.ofPattern("HH:mm:ss");
-        LocalTime localTime = LocalTime.now();
-        String timeNow = dtf.format(localTime);
-        if(endTime.equals("؟")){
-            
-            float[]times = getDifferenceBetweenTwoTime(startTime,timeNow);
-            timeLabel.setText("الي الان"+"  س:  "+(int)times[1]+"    "+"د :"+(int)times[0]);
-            
-        }else{
-            
-
-            float[] times = getDifferenceBetweenTwoTime(timeNow,endTime);
-            timeLabel.setText("متبقي  "+" س: "+(int)times[1]+"    "+"د :"+(int)times[0]);
-            System.out.println("                 "+times[1]+"      :   "+times[0]+"      :   "+times[2]); 
-            if((times[1])== 0 && times[0] == 0 && times[2] == 0){
-
-           Stage stage = new Stage();
-                 // set title for the stage
-           stage.setTitle("notification اشعار ");
-   
-                
-        // create a button
-        Button button = new Button("اخفاء");
-        button.setFont(new Font("arial", 22));
-        button.setPrefWidth(100);
-        button.setStyle("-fx-background-color:#30AADD;");
-     
-
-        // create a tile pane
-        TilePane tilepane = new TilePane();
-   
-        // create a label
-        Label label = new Label(deviceName+"   قد انتهي وقت   "+" ");
-    
-        // create a popup
-        Popup popup = new Popup();
-   
-        // set background
-        tilepane.setStyle(" -fx-background-color: #444941; ");
-    
-        
-        // add the label
-        
-        VBox v = new VBox(label,button);
-        v.setSpacing(20);
-        v.prefWidthProperty().bind(stage.widthProperty());
-        v.prefHeightProperty().bind(stage.heightProperty());
-         v.setAlignment(Pos.CENTER);
-        label.setFont(new Font(23));
-        label.setStyle("-fx-font-style:bold; -fx-text-fill:#fff");
-      
-   
-        // action event
-        EventHandler<ActionEvent> event = 
-        new EventHandler<ActionEvent>() {
-   
-            public void handle(ActionEvent e)
-            {
-                if (!popup.isShowing())
-                    popup.show(stage);
-                else
-                    dataBase.showMessageJOP("dasdasdas");
-                    stage.hide();
-            }
-        };
-   
-        // when button is pressed
-        button.setOnAction(event);
-   
-        // add button
-        tilepane.getChildren().addAll(v);
-   
-        // create a scene
-        Scene scene = new Scene(tilepane,  650, 150);
-   
-        // set the scene
-        stage.setScene(scene);
-   
-        stage.show();
-        playSound("buzer");
-        
-        // old design stage 
-//                Stage dialog = new Stage(); // new stage
-//                Parent root;
-//                //Creating a Label
-//                Label label = new Label(deviceName+"   قد انتهي وقت   "+" ");
-//                //Setting font to the label
-//                Font font = Font.font("times no roman", FontWeight.BOLD, FontPosture.REGULAR, 25);
-//                label.setFont(font);
-//                //Filling color to the label
-//                label.setTextFill(Color.BROWN);
-//                //Setting the position
-//                label.setTranslateX(150);
-//                label.setTranslateY(25);
-//                Group newGroup = new Group();
-//                newGroup.getChildren().add(label);
-//                Scene scene = new Scene(newGroup, 595, 150, Color.BEIGE);
-//                dialog.setTitle("اشعار جديد");
-//                dialog.setScene(scene);
-//                centerStage(dialog, 700, 200);
-//                playSound(deviceName);
-//                dialog.show();
-//
-//                
-//            }
-//        }
-//    
-    
-         
-             
-                  
-    
+    public boolean isNotifiedFlag() {
+        return notifiedFlag;
     }
-        }
+
+    public void setNotifiedFlag(boolean notifiedFlag) {
+        this.notifiedFlag = notifiedFlag;
     }
+
+
+public long[] getSignedTimeDifference(LocalTime from, LocalTime to) {
+
+    Duration d = Duration.between(from, to); // ممكن تكون سالبة
+
+    long totalSeconds = d.getSeconds();
+    long sign = totalSeconds < 0 ? -1 : 1;
+    totalSeconds = Math.abs(totalSeconds);
+
+    long hours = totalSeconds / 3600;
+    long minutes = (totalSeconds % 3600) / 60;
+    long seconds = totalSeconds % 60;
+
+    return new long[]{
+        sign * hours,
+        sign * minutes,
+        sign * seconds
+    };
+}        
+        
     
+public void changeTimeEverySecond(String deviceName, Label timeLabel) {
+
+    DateTimeFormatter dtf = DateTimeFormatter.ofPattern("HH:mm:ss");
+
+    LocalTime now = LocalTime.now();
+    LocalTime start = LocalTime.parse(startTime, dtf);
+    if (endTime.equals("؟")) {
+        long[] t = getSignedTimeDifference(start, now);
+        timeLabel.setText(
+            "إلى الآن  س: " + Math.abs(t[0]) +
+            "  د: " + Math.abs(t[1]) +
+            "  ث: " + Math.abs(t[2])
+        );
+        return;
+    }
+    // 🔹 لو له وقت نهاية
+    LocalTime end = LocalTime.parse(endTime, dtf);
+    long[] t = getSignedTimeDifference(now, end);
+    if (t[0] < 0 || t[1] < 0 || t[2] < 0) {
+        timeLabel.setText(
+            "متأخر  س: " + Math.abs(t[0]) +
+            "  د: " + Math.abs(t[1]) +
+            "  ث: " + Math.abs(t[2])
+        );
+        if (!notifiedFlag) {
+            notifiedFlag = true;
+            showNotification(deviceName);
+            playSound("buzer");
+        }
+    } 
+    // ✅ متبقي
+    else {
+        timeLabel.setText(
+            "متبقي  س: " + t[0] +
+            "  د: " + t[1] +
+            "  ث: " + t[2]
+        );
+    }
+}
+private void showNotification(String deviceName) {
+
+    Stage stage = new Stage();
+    stage.setTitle("إشعار");
+
+    Label label = new Label(deviceName + " انتهى وقته");
+    label.setFont(new Font(24));
+    label.setStyle("-fx-text-fill: white;");
+
+    Button btn = new Button("إخفاء");
+    btn.setFont(new Font(18));
+    btn.setOnAction(e -> stage.close());
+
+    VBox box = new VBox(label, btn);
+    box.setSpacing(20);
+    box.setAlignment(Pos.CENTER);
+    box.setStyle("-fx-background-color: #444941;");
+    box.setPrefSize(650, 150);
+
+    stage.setScene(playstation.AppResources.scene(box));
+    stage.show();
+}
         private void centerStage(Stage stage, double width, double height) {
         Rectangle2D screenBounds = Screen.getPrimary().getVisualBounds();
         stage.setX((screenBounds.getWidth()) );
@@ -283,22 +206,9 @@ public class RunningDevice implements LineListener{
         private void playSound(String nameOfMusic){
             try{
                 
-           File audioFile = new File(nameOfMusic+".wav");
- 
- 
         try {
-            AudioInputStream audioStream = AudioSystem.getAudioInputStream(audioFile);
- 
-            AudioFormat format = audioStream.getFormat();
- 
-            DataLine.Info info = new DataLine.Info(Clip.class, format);
- 
-            Clip audioClip = (Clip) AudioSystem.getLine(info);
- 
-            audioClip.addLineListener(this);
- 
-            audioClip.open(audioStream);
-             
+            playCompleted = false;
+            Clip audioClip = playstation.AppAudio.openClip(nameOfMusic + ".wav", this);
             audioClip.start();
              
             while (!playCompleted) {

@@ -12,7 +12,7 @@
 <?import javafx.scene.shape.Circle?>
 <?import javafx.scene.text.Font?>
 
-<BorderPane maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" minWidth="-Infinity" nodeOrientation="RIGHT_TO_LEFT" prefHeight="710.0" prefWidth="1271.0" style="-fx-background-color: #413F42;" xmlns="http://javafx.com/javafx/19" xmlns:fx="http://javafx.com/fxml/1" fx:controller="playstation.homeController">
+<BorderPane maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" minWidth="-Infinity" nodeOrientation="RIGHT_TO_LEFT" prefHeight="710.0" prefWidth="1271.0" style="-fx-background-color: #413F42;" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="playstation.homeController">
    <top>
       <Pane prefHeight="51.0" prefWidth="979.0" style="-fx-background-color: #DDDDDD;" BorderPane.alignment="CENTER">
          <children>
@@ -244,13 +244,14 @@
                         </Menu>
                         <Menu mnemonicParsing="false">
                            <items>
-                              <MenuItem disable="true" mnemonicParsing="false" onAction="#openSectionWindow" text="الاقسام" />
-                              <MenuItem disable="true" mnemonicParsing="false" onAction="#openOfferWindowWindow" text="العروض" />
-                              <MenuItem disable="true" mnemonicParsing="false" onAction="#openNewDeviceWindow" text="شراء اجهزة والعاب" />
-                              <MenuItem disable="true" mnemonicParsing="false" onAction="#openControlWindow" text="دخول النظام " />
+                              <MenuItem mnemonicParsing="false" onAction="#openSectionWindow" text="الاقسام" />
+                              <MenuItem mnemonicParsing="false" onAction="#openroomAdminWindow" text="الغرف" />
+                              <MenuItem mnemonicParsing="false" onAction="#openOfferWindowWindow" text="العروض" />
+                              <MenuItem mnemonicParsing="false" onAction="#openNewDeviceWindow" text="شراء اجهزة والعاب" />
+                              <MenuItem mnemonicParsing="false" onAction="#openControlWindow" text="دخول النظام " />
                            </items>
                            <graphic>
-                              <Label disable="true" text="games">
+                              <Label text="games">
                                  <graphic>
                                     <ImageView fitHeight="32.0" fitWidth="52.0" pickOnBounds="true" preserveRatio="true">
                                        <image>
@@ -270,8 +271,9 @@
                               <MenuItem mnemonicParsing="false" onAction="#openProfitReceiptWindow" text="ارباح فواتير بيع " />
                               <MenuItem mnemonicParsing="false" onAction="#openAllBuyReceipt" text="فواتير شراء" />
                               <MenuItem mnemonicParsing="false" onAction="#openBarAccountSummary" text="كشف حساب بالمصروفات" />
-                              <MenuItem mnemonicParsing="false" onAction="#openDetailedReportWindo" text="تقرير عن صالة الالعاب " />
+                              <MenuItem mnemonicParsing="false" onAction="#openDetailedReportWindo" text="تقرير ملخص" />
                               <MenuItem mnemonicParsing="false" onAction="#openReportAboutEachDevice" text="تقرير عن كل جهاز" />
+                              <MenuItem mnemonicParsing="false" onAction="#openProductSalesAndRevenueAnalysis" text="تحليل مبيعات وإيرادات المنتجات" />
                            </items>
                            <graphic>
                               <Label text="التقرير">

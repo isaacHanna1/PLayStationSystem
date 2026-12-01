@@ -12,7 +12,7 @@
 <?import javafx.scene.layout.Pane?>
 <?import javafx.scene.text.Font?>
 
-<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="674.0" prefWidth="965.0" style="-fx-background-color: #1A5F7A;" xmlns="http://javafx.com/javafx/11.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="playstation.StocktakingController">
+<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="674.0" prefWidth="965.0" style="-fx-background-color: #1A5F7A;" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="playstation.StocktakingController">
    <top>
       <Pane prefHeight="45.0" prefWidth="553.0" style="-fx-background-color: #DDDDDD;" BorderPane.alignment="CENTER">
          <children>
@@ -42,8 +42,8 @@
                   <TableColumn fx:id="col_EnterNumber" minWidth="0.0" prefWidth="67.0" text="ق شراء" />
                   <TableColumn fx:id="col_outNumber" minWidth="0.0" prefWidth="62.0" text="ق مباعة" />
                   <TableColumn fx:id="col_remaining" minWidth="0.0" prefWidth="63.0" text="ق متبقي" />
-                  <TableColumn fx:id="col_buyPrice" minWidth="0.0" prefWidth="78.0" text="سعر الشراء" />
-                  <TableColumn fx:id="col_total" minWidth="0.0" prefWidth="147.0" text="حساب القطع المتبقية" />
+                  <TableColumn fx:id="col_buyPrice" minWidth="0.0" prefWidth="78.0" style="visible: false;" text="سعر الشراء" />
+                  <TableColumn fx:id="col_total" minWidth="0.0" prefWidth="147.0" style="visible: false;" text="حساب القطع المتبقية" />
                   <TableColumn fx:id="col_section" minWidth="0.0" prefWidth="188.0" text="القسم" />
               </columns>
             </TableView>
@@ -63,12 +63,12 @@
                   <Font name="System Bold" size="12.0" />
                </font>
             </Label>
-            <Label fx:id="lblSectionOrItems2" alignment="CENTER" contentDisplay="CENTER" layoutX="277.0" layoutY="573.0" prefHeight="42.0" prefWidth="206.0" text="اجمالي حساب القطع المتبقية : " textFill="WHITE">
+            <Label fx:id="lblSectionOrItems" alignment="CENTER" contentDisplay="CENTER" layoutX="277.0" layoutY="573.0" prefHeight="42.0" prefWidth="206.0" style="visible: false; Managed: false;" text="اجمالي حساب القطع المتبقية : " textFill="WHITE">
                <font>
                   <Font name="System Bold" size="15.0" />
                </font>
             </Label>
-            <Label fx:id="lbl_totalOfReminder" alignment="CENTER" contentDisplay="CENTER" layoutX="185.0" layoutY="573.0" prefHeight="42.0" prefWidth="92.0" text="0" textFill="WHITE">
+            <Label fx:id="lbl_totalOfReminder" alignment="CENTER" contentDisplay="CENTER" layoutX="185.0" layoutY="573.0" prefHeight="42.0" prefWidth="92.0" style="visable: false; Managed: false;" text="0" textFill="WHITE">
                <font>
                   <Font name="System Bold" size="15.0" />
                </font>

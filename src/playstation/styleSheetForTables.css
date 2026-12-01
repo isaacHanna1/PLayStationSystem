@@ -1,59 +1,74 @@
+.table-view {
+    -fx-background-color: #ffffff;
+    -fx-background-radius: 7px;
+    -fx-border-color: #d8e0ea;
+    -fx-border-radius: 7px;
+    -fx-border-width: 1px;
+    -fx-table-cell-border-color: #e5eaf1;
+}
+
 .table-view .column-header,
 .table-view .column-header .filler,
-.table-view .column-header-background .filler {   
-    -fx-background-color: derive;
-    -fx-stroke: transparent;
-    -fx-size:50;
-    -fx-alignment: CENTER ;    
-    -fx-text-alignment: center;
-
-}
-.table-row-cell:filled:hover {
-
-    -fx-size:50;
+.table-view .column-header-background .filler {
+    -fx-background-color: #1f3a5f;
+    -fx-size: 40px;
     -fx-alignment: CENTER;
     -fx-text-alignment: center;
-
-
-}
-.table-view:row-selection {
-    -fx-background-color: transparent;
-    -fx-text-fill: white;
-    -fx-fixed-cell-size: 30;
-    -fx-alignment: CENTER;
-    -fx-text-alignment: center;
-
 }
 
-.table-view .table-column{
-    -fx-text-alignment: center;
-    -fx-alignment: CENTER 
-
-}
-
-.tableButton{
--fx-padding: 8 25 25 25;
-    -fx-background-insets: 0,0 0 5 0, 0 0 6 0, 0 0 7 ;
-    -fx-background-radius: 9;
-    -fx-background-color: #C2DED1;
-       
+.table-view .column-header .label {
+    -fx-text-fill: #ffffff;
     -fx-font-weight: bold;
-    -fx-font-size: 1em;
-    -fx-background-insets: 5px;
-    -fx-graphic: url("table.png");
-    
-    
-
-}
-.tableButton:hover{
-  -fx-background-color: 
-        linear-gradient(from 0% 93% to 0% 100%, #a34313 0%, #354259 100%),
-        #9d4024,
-        #d86e3a,
-        radial-gradient(center 50% 50%, radius 100%, #ea7f4b, #c54e2c);
-
-}
-.haveSameTransaction { 
--fx-background-color: palegreen;   
+    -fx-alignment: CENTER;
 }
 
+.table-row-cell {
+    -fx-background-color: #ffffff;
+    -fx-fixed-cell-size: 32px;
+    -fx-alignment: CENTER;
+    -fx-text-alignment: center;
+}
+
+.table-row-cell:odd {
+    -fx-background-color: #f8fafc;
+}
+
+.table-row-cell:filled:hover {
+    -fx-background-color: #eff6ff;
+}
+
+.table-row-cell:selected {
+    -fx-background-color: #dbeafe;
+}
+
+.table-view .table-column,
+.table-cell {
+    -fx-text-alignment: center;
+    -fx-alignment: CENTER;
+    -fx-text-fill: #172033;
+}
+
+.tableButton {
+    -fx-pref-width: 150px;
+    -fx-pref-height: 96px;
+    -fx-padding: 10px;
+    -fx-background-color: #f8fafc;
+    -fx-background-radius: 7px;
+    -fx-border-color: #cbd5e1;
+    -fx-border-radius: 7px;
+    -fx-border-width: 1px;
+    -fx-text-fill: #172033;
+    -fx-font-weight: bold;
+    -fx-font-size: 14px;
+    -fx-cursor: hand;
+    -fx-graphic: url("images/table.png");
+}
+
+.tableButton:hover {
+    -fx-background-color: #eff6ff;
+    -fx-border-color: #60a5fa;
+}
+
+.haveSameTransaction {
+    -fx-background-color: #bbf7d0;
+}

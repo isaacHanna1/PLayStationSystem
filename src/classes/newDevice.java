@@ -13,22 +13,27 @@ public class newDevice {
 
 private int id ; 
 private int section_id ; 
+private String sectionName;
 private String  deviceNumber ;
 private String deviceName ; 
 private int room_id ; 
+private String roomName;
 private float devicePrice ; 
-private String buyDate;
 private String note ;
 
-    public newDevice(int id, int section_id, String deviceNumber, String deviceName, int room_id, float devicePrice, String buyDate, String note) {
+    public newDevice(int id, int section_id, String deviceNumber, String deviceName, int room_id, float devicePrice, String note) {
         this.id = id;
         this.section_id = section_id;
         this.deviceNumber = deviceNumber;
         this.deviceName = deviceName;
         this.room_id = room_id;
         this.devicePrice = devicePrice;
-        this.buyDate = buyDate;
         this.note = note;
+    }
+    public newDevice(int id, int section_id, String sectionName, String deviceNumber, String deviceName, int room_id, String roomName, float devicePrice, String note) {
+        this(id, section_id, deviceNumber, deviceName, room_id, devicePrice, note);
+        this.sectionName = sectionName;
+        this.roomName = roomName;
     }
     public newDevice(int id ,int section_id, String deviceNumber, String deviceName, int room_id ){
     
@@ -55,6 +60,14 @@ private String note ;
         this.section_id = section_id;
     }
 
+    public String getSectionName() {
+        return sectionName;
+    }
+
+    public void setSectionName(String sectionName) {
+        this.sectionName = sectionName;
+    }
+
     public String getDeviceNumber() {
         return deviceNumber;
     }
@@ -79,20 +92,20 @@ private String note ;
         this.room_id = room_id;
     }
 
+    public String getRoomName() {
+        return roomName;
+    }
+
+    public void setRoomName(String roomName) {
+        this.roomName = roomName;
+    }
+
     public float getDevicePrice() {
         return devicePrice;
     }
 
     public void setDevicePrice(float devicePrice) {
         this.devicePrice = devicePrice;
-    }
-
-    public String getBuyDate() {
-        return buyDate;
-    }
-
-    public void setBuyDate(String buyDate) {
-        this.buyDate = buyDate;
     }
 
     public String getNote() {

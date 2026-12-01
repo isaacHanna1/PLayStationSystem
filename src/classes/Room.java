@@ -1,10 +1,5 @@
 package classes;
 
-import java.sql.SQLException;
-import java.util.logging.Level;
-import java.util.logging.Logger;
-import playstation.dataBase;
-
 public class Room {
     
     private int id ; 
@@ -14,6 +9,7 @@ public class Room {
     private float vipHourPrice ;
     private float vipPriceMulti ;
     private int numberOfDevices;
+    private float workingHours;
     public Room(String roomNumber, String roomName ,int isVip, float vipHourPrice, float vipPriceMulti) {
         this.roomNumber = roomNumber;
         this.roomName = roomName;
@@ -27,6 +23,17 @@ public class Room {
         this.roomName = roomName;
         this.isVip = isVip;
         this.numberOfDevices = numberOfDevices;
+    }
+
+    public Room(int id, String roomNumber, String roomName, int isVip, float vipHourPrice, float vipPriceMulti, int numberOfDevices, float workingHours) {
+        this.id = id;
+        this.roomNumber = roomNumber;
+        this.roomName = roomName;
+        this.isVip = isVip;
+        this.vipHourPrice = vipHourPrice;
+        this.vipPriceMulti = vipPriceMulti;
+        this.numberOfDevices = numberOfDevices;
+        this.workingHours = workingHours;
     }
 
     
@@ -81,18 +88,19 @@ public class Room {
     }
 
     public int getNumberOfDevices() {
-        try {
-            String roomID =  dataBase.gettingOnvalueFromTableByAggregatefunction("SELECT Id FROM rooms WHERE roomName = '"+getRoomName()+"'");
-            String numberOfDevice =  dataBase.gettingOnvalueFromTableByAggregatefunction("SELECT COUNT(id) from newdevice WHERE room_id = '"+roomID+"'");   
-            return Integer.parseInt(numberOfDevice);
-        } catch (SQLException ex) {
-           dataBase.showMessageJOP(ex.getMessage());
-           return 0;
-        }
+        return numberOfDevices;
     }
 
     public void setNumberOfDevices(int numberOfDevices) {
         this.numberOfDevices = numberOfDevices;
+    }
+
+    public float getWorkingHours() {
+        return workingHours;
+    }
+
+    public void setWorkingHours(float workingHours) {
+        this.workingHours = workingHours;
     }
     
     
