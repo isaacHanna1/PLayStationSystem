@@ -1,0 +1,42 @@
+Manifest-Version: 1.0
+Implementation-Title: playstation
+X-COMMENT: Main-Class will be added automatically by build
+Implementation-Version: 1.0
+Permissions: sandbox
+Codebase: *
+JavaFX-Version: 8.0
+Class-Path: lib/JTattoo-1.6.11.jar lib/ant-1.7.1.jar lib/antlr-2.7.5.j
+ ar lib/barbecue-1.5-beta1.jar lib/barcode4j-2.1.jar lib/batik-anim.ja
+ r lib/batik-awt-util.jar lib/batik-bridge.jar lib/batik-css.jar lib/b
+ atik-dom.jar lib/batik-ext.jar lib/batik-gvt.jar lib/batik-parser.jar
+  lib/batik-script.jar lib/batik-svg-dom.jar lib/batik-svggen.jar lib/
+ batik-util.jar lib/batik-xml.jar lib/bcel-5.2.jar lib/bsh-2.0b4.jar l
+ ib/castor-1.2.jar lib/commons-beanutils-1.8.0.jar lib/commons-collect
+ ions-2.1.1.jar lib/commons-digester-2.1.jar lib/commons-javaflow-2006
+ 0411.jar lib/commons-logging-1.1.1.jar lib/controlsfx-8.40.11.jar lib
+ /controlsfx.jar lib/dom4j-1.6.1.jar lib/groovy-all-2.0.1.jar lib/hibe
+ rnate3.jar lib/hsqldb-1.8.0-10.jar lib/iText-2.1.7.js2.jar lib/jackso
+ n-annotations-2.0.5.jar lib/jackson-core-2.0.5.jar lib/jackson-databi
+ nd-2.0.5.jar lib/jasperreports-5.2.0.jar lib/jasperreports-applet-5.2
+ .0.jar lib/jasperreports-fonts-5.2.0.jar lib/jasperreports-javaflow-5
+ .2.0.jar lib/javafx-base-11.0.2-linux.jar lib/javafx-base-11.0.2.jar 
+ lib/javafx-controls-11.0.2-linux.jar lib/javafx-controls-11.0.2.jar l
+ ib/javafx-graphics-11.0.2-linux.jar lib/javafx-graphics-11.0.2.jar li
+ b/javafx-media-11.0.2-linux.jar lib/javafx-media-11.0.2.jar lib/javaf
+ x-swt.jar lib/javafx.base.jar lib/javafx.controls.jar lib/javafx.fxml
+ .jar lib/javafx.graphics.jar lib/javafx.media.jar lib/javafx.swing.ja
+ r lib/javafx.web.jar lib/jaxen-1.1.1.jar lib/jcommon-1.0.15.jar lib/j
+ dt-compiler-3.1.1.jar lib/jfreechart-1.0.12.jar lib/joda-time-2.10.6.
+ jar lib/jpa.jar lib/jxl-2.6.10.jar lib/log4j-1.2.15.jar lib/mondrian-
+ 3.1.1.12687.jar lib/mysql-connector-java-5.1.23-bin.jar lib/mysql-con
+ nector-java-5.1.44-bin.jar lib/png-encoder-1.5.jar lib/poi-3.7-201010
+ 29.jar lib/poi-ooxml-3.7-20101029.jar lib/poi-ooxml-schemas-3.7-20101
+ 029.jar lib/rhino-1.7R3.jar lib/saaj-api-1.3.jar lib/serializer.jar l
+ ib/servlet-api-2.4.jar lib/spring-beans-2.5.5.jar lib/spring-core-2.5
+ .5.jar lib/swingx-all-1.6.4.jar lib/velocity-1.7-dep.jar lib/xalan-2.
+ 7.1.jar lib/xbean.jar lib/xercesImpl-2.10.0.jar lib/xml-apis-ext.jar 
+ lib/xml-apis.jar
+Created-By: JavaFX Packager
+Implementation-Vendor: Seha
+Main-Class: playstation.PlayStation
+

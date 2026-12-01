@@ -1,0 +1,230 @@
+.control-root {
+    -fx-background-color: #f1f5f9;
+    -fx-font-family: "Tahoma", "Segoe UI", sans-serif;
+}
+
+.control-top-bar {
+    -fx-background-color: #ffffff;
+    -fx-border-color: transparent transparent #d8e0ea transparent;
+    -fx-border-width: 0 0 1px 0;
+}
+
+.control-brand {
+    -fx-text-fill: #0f172a;
+    -fx-font-size: 24px;
+    -fx-font-weight: bold;
+}
+
+.control-meta {
+    -fx-text-fill: #64748b;
+    -fx-font-size: 12px;
+}
+
+.control-user {
+    -fx-text-fill: #172033;
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+}
+
+.control-safe-combo {
+    -fx-pref-width: 170px;
+    -fx-pref-height: 36px;
+}
+
+.control-action-button {
+    -fx-pref-height: 38px;
+    -fx-background-color: #334155;
+    -fx-border-color: #334155;
+    -fx-text-fill: #ffffff;
+    -fx-background-radius: 6px;
+    -fx-border-radius: 6px;
+}
+
+.control-action-button:hover {
+    -fx-background-color: #0f172a;
+    -fx-border-color: #0f172a;
+}
+
+.control-live-button {
+    -fx-pref-height: 38px;
+    -fx-background-color: #15803d;
+    -fx-border-color: #15803d;
+    -fx-text-fill: #ffffff;
+    -fx-background-radius: 6px;
+    -fx-border-radius: 6px;
+}
+
+.control-live-button:hover {
+    -fx-background-color: #166534;
+    -fx-border-color: #166534;
+}
+
+.control-status-panel {
+    -fx-background-color: #f8fafc;
+    -fx-background-radius: 7px;
+    -fx-border-color: #d8e0ea;
+    -fx-border-radius: 7px;
+}
+
+.status-label {
+    -fx-text-fill: #64748b;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+}
+
+.status-free {
+    -fx-text-fill: #15803d;
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+}
+
+.status-busy {
+    -fx-text-fill: #dc2626;
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+}
+
+.control-sidebar {
+    -fx-background-color: #ffffff;
+    -fx-border-color: transparent #d8e0ea transparent transparent;
+    -fx-border-width: 0 1px 0 0;
+}
+
+.control-sidebar-title {
+    -fx-text-fill: #0f172a;
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+}
+
+.control-section-button {
+    -fx-pref-height: 54px;
+    -fx-max-width: 190px;
+    -fx-background-color: #f8fafc;
+    -fx-border-color: #d8e0ea;
+    -fx-text-fill: #172033;
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+    -fx-background-radius: 7px;
+    -fx-border-radius: 7px;
+    -fx-alignment: CENTER;
+    -fx-text-alignment: CENTER;
+    -fx-graphic-text-gap: 8px;
+}
+
+.control-section-button:hover {
+    -fx-background-color: #ecfdf5;
+    -fx-border-color: #86efac;
+}
+
+.rooms-scroll {
+    -fx-background-color: transparent;
+    -fx-background: transparent;
+}
+
+.rooms-box {
+    -fx-background-color: #f1f5f9;
+}
+
+.rooms-title {
+    -fx-text-fill: #0f172a;
+    -fx-font-size: 22px;
+    -fx-font-weight: bold;
+}
+
+.room-panel {
+    -fx-padding: 14px;
+    -fx-background-color: #ffffff;
+    -fx-background-radius: 8px;
+    -fx-border-color: #d8e0ea;
+    -fx-border-radius: 8px;
+}
+
+.room-name {
+    -fx-text-fill: #0f172a;
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+    -fx-alignment: CENTER;
+    -fx-text-alignment: CENTER;
+}
+
+.room-devices {
+    -fx-alignment: CENTER;
+}
+
+.device-card {
+    -fx-padding: 12px;
+    -fx-background-radius: 8px;
+    -fx-border-radius: 8px;
+    -fx-border-width: 1px;
+}
+
+.device-card-free {
+    -fx-background-color: #e0f2fe;
+    -fx-border-color: #38bdf8;
+}
+
+.device-card-running {
+    -fx-background-color: #fff7ed;
+    -fx-border-color: #fb923c;
+}
+
+.device-time {
+    -fx-text-fill: #334155;
+    -fx-font-weight: bold;
+    -fx-font-size: 13px;
+}
+
+.device-name {
+    -fx-text-fill: #0f172a;
+    -fx-font-weight: bold;
+    -fx-font-size: 14px;
+}
+
+.device-open-button {
+    -fx-background-color: #15803d;
+    -fx-border-color: #15803d;
+    -fx-text-fill: #ffffff;
+    -fx-background-radius: 6px;
+    -fx-border-radius: 6px;
+}
+
+.device-open-button:hover {
+    -fx-background-color: #166534;
+    -fx-border-color: #166534;
+}
+
+.device-follow-button {
+    -fx-background-color: #ea580c;
+    -fx-border-color: #ea580c;
+    -fx-text-fill: #ffffff;
+}
+
+.device-follow-button:hover {
+    -fx-background-color: #c2410c;
+    -fx-border-color: #c2410c;
+}
+
+.control-root .control-action-button {
+    -fx-background-color: #334155;
+    -fx-border-color: #334155;
+    -fx-text-fill: #ffffff;
+}
+
+.control-root .control-live-button,
+.control-root .device-open-button {
+    -fx-background-color: #15803d;
+    -fx-border-color: #15803d;
+    -fx-text-fill: #ffffff;
+}
+
+.control-root .device-follow-button {
+    -fx-background-color: #ea580c;
+    -fx-border-color: #ea580c;
+    -fx-text-fill: #ffffff;
+}
+
+.control-root .control-section-button {
+    -fx-background-color: #f8fafc;
+    -fx-border-color: #d8e0ea;
+    -fx-text-fill: #172033;
+}

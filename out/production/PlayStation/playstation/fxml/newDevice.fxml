@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" nodeOrientation="RIGHT_TO_LEFT" prefHeight="720.0" prefWidth="1180.0" styleClass="main-data-root" xmlns="http://javafx.com/javafx/11.0.2" xmlns:fx="http://javafx.com/fxml/1" fx:controller="playstation.controller.newDeviceController">
+   <top>
+      <HBox alignment="CENTER" minHeight="78.0" prefHeight="78.0" spacing="14.0" styleClass="view-header" BorderPane.alignment="CENTER">
+         <padding>
+            <Insets bottom="10.0" left="24.0" right="24.0" top="10.0" />
+         </padding>
+         <children>
+            <ImageView fitHeight="48.0" fitWidth="54.0" pickOnBounds="true" preserveRatio="true">
+               <image>
+                  <Image url="@../images/buy.png" />
+               </image>
+            </ImageView>
+            <Label alignment="CENTER" minHeight="42.0" prefHeight="42.0" styleClass="view-title" text="إضافة جهاز جديد" textAlignment="CENTER" />
+         </children>
+      </HBox>
+   </top>
+   <center>
+      <VBox alignment="TOP_CENTER" spacing="12.0" styleClass="main-data-form" BorderPane.alignment="CENTER">
+         <padding>
+            <Insets bottom="16.0" left="34.0" right="34.0" top="20.0" />
+         </padding>
+         <children>
+            <GridPane alignment="TOP_CENTER" hgap="28.0" maxWidth="980.0" vgap="10.0">
+               <columnConstraints>
+                  <ColumnConstraints hgrow="ALWAYS" percentWidth="50.0" />
+                  <ColumnConstraints hgrow="ALWAYS" percentWidth="50.0" />
+               </columnConstraints>
+               <children>
+                  <VBox spacing="7.0" GridPane.columnIndex="0" GridPane.rowIndex="0">
+                     <children>
+                        <Label text="بحث باسم الجهاز" />
+                        <HBox alignment="CENTER_RIGHT" spacing="10.0">
+                           <children>
+                              <TextField fx:id="txt_deviceName" alignment="CENTER" nodeOrientation="RIGHT_TO_LEFT" prefHeight="42.0" prefWidth="315.0" HBox.hgrow="ALWAYS" />
+                              <Button fx:id="btn_search" mnemonicParsing="false" onAction="#searchBtn" prefHeight="42.0" text="بحث">
+                                 <graphic>
+                                    <ImageView fitHeight="22.0" fitWidth="24.0" pickOnBounds="true" preserveRatio="true">
+                                       <image>
+                                          <Image url="@../images/search-flat.png" />
+                                       </image>
+                                    </ImageView>
+                                 </graphic>
+                              </Button>
+                           </children>
+                        </HBox>
+                     </children>
+                  </VBox>
+                  <VBox spacing="7.0" GridPane.columnIndex="1" GridPane.rowIndex="0">
+                     <children>
+                        <Label text="اسم القسم" />
+                        <TextField fx:id="txt_sectionID" alignment="CENTER" nodeOrientation="RIGHT_TO_LEFT" prefHeight="42.0" prefWidth="420.0" />
+                     </children>
+                  </VBox>
+                  <VBox spacing="7.0" GridPane.columnIndex="0" GridPane.rowIndex="1">
+                     <children>
+                        <Label text="اسم الغرفة" />
+                        <TextField fx:id="txt_roomId" alignment="CENTER" nodeOrientation="RIGHT_TO_LEFT" prefHeight="42.0" prefWidth="420.0" />
+                     </children>
+                  </VBox>
+                  <VBox spacing="7.0" GridPane.columnIndex="1" GridPane.rowIndex="1">
+                     <children>
+                        <Label text="رقم الجهاز" />
+                        <TextField fx:id="txt_deviceNumber" alignment="CENTER" nodeOrientation="RIGHT_TO_LEFT" prefHeight="42.0" prefWidth="420.0" />
+                     </children>
+                  </VBox>
+                  <VBox spacing="7.0" GridPane.columnIndex="0" GridPane.columnSpan="2" GridPane.rowIndex="2">
+                     <children>
+                        <Label text="ملاحظات" />
+                        <TextField fx:id="txt_notice" alignment="CENTER" nodeOrientation="RIGHT_TO_LEFT" prefHeight="42.0" prefWidth="980.0" />
+                     </children>
+                  </VBox>
+               </children>
+            </GridPane>
+            <Label fx:id="lbl_message" alignment="CENTER" contentDisplay="CENTER" minHeight="28.0" prefHeight="32.0" prefWidth="720.0" styleClass="main-data-message" />
+            <HBox alignment="CENTER" maxWidth="980.0" spacing="14.0">
+               <children>
+                  <Region HBox.hgrow="ALWAYS" />
+                  <Button fx:id="btn_add" mnemonicParsing="false" onAction="#addBtn" prefHeight="48.0" prefWidth="165.0" text="إضافة">
+                     <font>
+                        <Font name="System Bold" size="18.0" />
+                     </font>
+                     <graphic>
+                        <ImageView fitHeight="30.0" fitWidth="32.0" pickOnBounds="true" preserveRatio="true">
+                           <image>
+                              <Image url="@../images/add-picture-icon-15.png" />
+                           </image>
+                        </ImageView>
+                     </graphic>
+                  </Button>
+                  <Button fx:id="btn_edit" mnemonicParsing="false" onAction="#edit" prefHeight="48.0" prefWidth="165.0" text="تعديل">
+                     <font>
+                        <Font name="System Bold" size="18.0" />
+                     </font>
+                     <graphic>
+                        <ImageView fitHeight="30.0" fitWidth="32.0" pickOnBounds="true" preserveRatio="true">
+                           <image>
+                              <Image url="@../images/edit%20png%20icon.png" />
+                           </image>
+                        </ImageView>
+                     </graphic>
+                  </Button>
+                  <Region HBox.hgrow="ALWAYS" />
+               </children>
+            </HBox>
+            <VBox maxWidth="980.0" spacing="8.0" VBox.vgrow="ALWAYS">
+               <children>
+                  <TableView fx:id="receiptTable" editable="false" focusTraversable="false" minHeight="300.0" nodeOrientation="RIGHT_TO_LEFT" onMouseClicked="#showDeviceToText" prefHeight="430.0" prefWidth="980.0" VBox.vgrow="ALWAYS">
+                    <columns>
+                        <TableColumn fx:id="col_section" prefWidth="180.0" style="-fx-alignment: center;" text="القسم" />
+                        <TableColumn fx:id="txt_roomID" prefWidth="170.0" style="-fx-alignment: center;" text="الغرفة" />
+                        <TableColumn fx:id="col_deviceNumber" prefWidth="140.0" style="-fx-alignment: center;" text="رقم الجهاز" />
+                        <TableColumn fx:id="col_deviceName" prefWidth="180.0" style="-fx-alignment: center;" text="اسم الجهاز" />
+                        <TableColumn fx:id="col_note" prefWidth="310.0" text="الملاحظات" />
+                    </columns>
+                  </TableView>
+               </children>
+            </VBox>
+         </children>
+      </VBox>
+   </center>
+</BorderPane>

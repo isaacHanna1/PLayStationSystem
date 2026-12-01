@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<BorderPane fx:id="container" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" nodeOrientation="RIGHT_TO_LEFT" prefHeight="664.0" prefWidth="797.0" styleClass="main-data-root" xmlns="http://javafx.com/javafx/11.0.2" xmlns:fx="http://javafx.com/fxml/1" fx:controller="playstation.controller.mainDataController">
+   <top>
+      <HBox alignment="CENTER" prefHeight="74.0" spacing="14.0" styleClass="view-header" BorderPane.alignment="CENTER">
+         <padding>
+            <Insets bottom="10.0" left="24.0" right="24.0" top="10.0" />
+         </padding>
+         <children>
+            <ImageView fitHeight="48.0" fitWidth="54.0" pickOnBounds="true" preserveRatio="true">
+               <image>
+                  <Image url="@../images/mainInstruction.png" />
+               </image>
+            </ImageView>
+            <Label alignment="CENTER" styleClass="view-title" text="بيانات المحل" textAlignment="CENTER" />
+         </children>
+      </HBox>
+   </top>
+   <center>
+      <VBox alignment="TOP_CENTER" spacing="26.0" styleClass="main-data-form" BorderPane.alignment="CENTER">
+         <padding>
+            <Insets bottom="30.0" left="42.0" right="42.0" top="34.0" />
+         </padding>
+         <children>
+            <GridPane alignment="TOP_CENTER" hgap="28.0" maxWidth="710.0" vgap="16.0">
+               <columnConstraints>
+                  <ColumnConstraints hgrow="ALWAYS" percentWidth="50.0" />
+                  <ColumnConstraints hgrow="ALWAYS" percentWidth="50.0" />
+               </columnConstraints>
+               <rowConstraints>
+                  <RowConstraints minHeight="78.0" />
+                  <RowConstraints minHeight="78.0" />
+                  <RowConstraints minHeight="78.0" />
+                  <RowConstraints minHeight="78.0" />
+               </rowConstraints>
+               <children>
+                  <VBox spacing="7.0" GridPane.columnIndex="0" GridPane.rowIndex="0">
+                     <children>
+                        <Label text="اسم المحل" />
+                        <TextField fx:id="txt_companyName" alignment="CENTER" nodeOrientation="RIGHT_TO_LEFT" prefHeight="42.0" prefWidth="310.0" text="" />
+                     </children>
+                  </VBox>
+                  <VBox spacing="7.0" GridPane.columnIndex="1" GridPane.rowIndex="0">
+                     <children>
+                        <Label text="العنوان" />
+                        <TextField fx:id="txt_address" alignment="CENTER" nodeOrientation="RIGHT_TO_LEFT" prefHeight="42.0" prefWidth="310.0" text="" />
+                     </children>
+                  </VBox>
+                  <VBox spacing="7.0" GridPane.columnIndex="0" GridPane.rowIndex="1">
+                     <children>
+                        <Label text="رقم التليفون" />
+                        <TextField fx:id="txt_telephone" alignment="CENTER" nodeOrientation="RIGHT_TO_LEFT" prefHeight="42.0" prefWidth="310.0" text="" />
+                     </children>
+                  </VBox>
+                  <VBox spacing="7.0" GridPane.columnIndex="1" GridPane.rowIndex="1">
+                     <children>
+                        <Label text="رسالة الترحيب" />
+                        <TextField fx:id="txt_welcome" alignment="CENTER" nodeOrientation="RIGHT_TO_LEFT" prefHeight="42.0" prefWidth="310.0" text="لا يوجد " />
+                     </children>
+                  </VBox>
+                  <VBox spacing="7.0" GridPane.columnIndex="0" GridPane.rowIndex="2">
+                     <children>
+                        <Label text="رسالة التذييل" />
+                        <TextField fx:id="txt_tail" alignment="CENTER" nodeOrientation="RIGHT_TO_LEFT" prefHeight="42.0" prefWidth="310.0" text="لا يوجد " />
+                     </children>
+                  </VBox>
+                  <VBox spacing="7.0" GridPane.columnIndex="1" GridPane.rowIndex="2">
+                     <children>
+                        <Label text="اللوجو" />
+                        <HBox alignment="CENTER_RIGHT" spacing="10.0">
+                           <children>
+                              <TextField fx:id="txt_logoPath" alignment="CENTER" nodeOrientation="LEFT_TO_RIGHT" prefHeight="42.0" prefWidth="205.0" text="لا يوجد " HBox.hgrow="ALWAYS" />
+                              <Button fx:id="btn_chooseLogo" mnemonicParsing="false" onAction="#choosePathOfLogo" prefHeight="42.0" text="اختيار">
+                                 <graphic>
+                                    <ImageView fitHeight="22.0" fitWidth="24.0" pickOnBounds="true" preserveRatio="true">
+                                       <image>
+                                          <Image url="@../images/add-picture-icon-15.png" />
+                                       </image>
+                                    </ImageView>
+                                 </graphic>
+                              </Button>
+                           </children>
+                        </HBox>
+                     </children>
+                  </VBox>
+                  <VBox spacing="7.0" GridPane.columnIndex="0" GridPane.rowIndex="3">
+                     <children>
+                        <Label text="رابط فيسبوك" />
+                        <TextField fx:id="txt_faceBookLink" alignment="CENTER" nodeOrientation="LEFT_TO_RIGHT" prefHeight="42.0" prefWidth="310.0" text="لا يوجد " />
+                     </children>
+                  </VBox>
+                  <VBox spacing="7.0" GridPane.columnIndex="1" GridPane.rowIndex="3">
+                     <children>
+                        <Label text="رابط انستجرام" />
+                        <TextField fx:id="txt_instaLink" alignment="CENTER" nodeOrientation="LEFT_TO_RIGHT" prefHeight="42.0" prefWidth="310.0" text="لا يوجد " />
+                     </children>
+                  </VBox>
+               </children>
+            </GridPane>
+            <Label fx:id="lbl_message" alignment="CENTER" contentDisplay="CENTER" minHeight="30.0" prefHeight="37.0" prefWidth="520.0" styleClass="main-data-message" />
+            <HBox alignment="CENTER" maxWidth="710.0">
+               <children>
+                  <Region HBox.hgrow="ALWAYS" />
+                  <Button fx:id="btn_edit" mnemonicParsing="false" onAction="#addBtn" prefHeight="48.0" prefWidth="180.0" text="تعديل">
+                     <font>
+                        <Font name="System Bold" size="18.0" />
+                     </font>
+                     <graphic>
+                        <ImageView fitHeight="34.0" fitWidth="38.0" pickOnBounds="true" preserveRatio="true">
+                           <image>
+                              <Image url="@../images/edit%20png%20icon.png" />
+                           </image>
+                        </ImageView>
+                     </graphic>
+                  </Button>
+                  <Region HBox.hgrow="ALWAYS" />
+               </children>
+            </HBox>
+         </children>
+      </VBox>
+   </center>
+</BorderPane>

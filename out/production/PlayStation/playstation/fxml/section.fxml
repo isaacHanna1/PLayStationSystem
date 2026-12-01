@@ -1,0 +1,155 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<BorderPane fx:id="container" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" nodeOrientation="RIGHT_TO_LEFT" prefHeight="680.0" prefWidth="980.0" styleClass="main-data-root" xmlns="http://javafx.com/javafx/11.0.2" xmlns:fx="http://javafx.com/fxml/1" fx:controller="playstation.controller.sectionController">
+   <top>
+      <HBox alignment="CENTER" prefHeight="74.0" spacing="14.0" styleClass="view-header" BorderPane.alignment="CENTER">
+         <padding>
+            <Insets bottom="10.0" left="24.0" right="24.0" top="10.0" />
+         </padding>
+         <children>
+            <ImageView fitHeight="48.0" fitWidth="54.0" pickOnBounds="true" preserveRatio="true">
+               <image>
+                  <Image url="@../images/department-icon-21.png" />
+               </image>
+            </ImageView>
+            <Label alignment="CENTER" styleClass="view-title" text="أقسام البلايستيشن" textAlignment="CENTER" />
+         </children>
+      </HBox>
+   </top>
+   <center>
+      <VBox alignment="TOP_CENTER" spacing="18.0" styleClass="main-data-form" BorderPane.alignment="CENTER">
+         <padding>
+            <Insets bottom="24.0" left="34.0" right="34.0" top="26.0" />
+         </padding>
+         <children>
+            <GridPane alignment="TOP_CENTER" hgap="28.0" maxWidth="880.0" vgap="14.0">
+               <columnConstraints>
+                  <ColumnConstraints hgrow="ALWAYS" percentWidth="50.0" />
+                  <ColumnConstraints hgrow="ALWAYS" percentWidth="50.0" />
+               </columnConstraints>
+               <children>
+                  <VBox spacing="7.0" GridPane.columnIndex="0" GridPane.rowIndex="0">
+                     <children>
+                        <Label text="بحث باسم القسم" />
+                        <HBox alignment="CENTER_RIGHT" spacing="10.0">
+                           <children>
+                              <TextField fx:id="txt_sectionName" alignment="CENTER" nodeOrientation="RIGHT_TO_LEFT" prefHeight="42.0" prefWidth="300.0" HBox.hgrow="ALWAYS" />
+                              <Button fx:id="btn_search" mnemonicParsing="false" onAction="#searchButton" prefHeight="42.0" text="بحث">
+                                 <graphic>
+                                    <ImageView fitHeight="22.0" fitWidth="24.0" pickOnBounds="true" preserveRatio="true">
+                                       <image>
+                                          <Image url="@../images/search-flat.png" />
+                                       </image>
+                                    </ImageView>
+                                 </graphic>
+                              </Button>
+                           </children>
+                        </HBox>
+                     </children>
+                  </VBox>
+                  <VBox spacing="7.0" GridPane.columnIndex="1" GridPane.rowIndex="0">
+                     <children>
+                        <Label text="سعر الساعة" />
+                        <TextField fx:id="txt_sectionHourPrice" alignment="CENTER" nodeOrientation="RIGHT_TO_LEFT" prefHeight="42.0" prefWidth="390.0" />
+                     </children>
+                  </VBox>
+                  <VBox spacing="7.0" GridPane.columnIndex="0" GridPane.rowIndex="1">
+                     <children>
+                        <Label text="سعر المالتي" />
+                        <TextField fx:id="txt_sectionMultiHourPrice" alignment="CENTER" nodeOrientation="RIGHT_TO_LEFT" prefHeight="42.0" prefWidth="390.0" text="0" />
+                     </children>
+                  </VBox>
+                  <VBox spacing="7.0" GridPane.columnIndex="1" GridPane.rowIndex="1">
+                     <children>
+                        <Label text="سعر الجيم" />
+                        <TextField fx:id="txt_sectionGamePrice" alignment="CENTER" nodeOrientation="RIGHT_TO_LEFT" prefHeight="42.0" prefWidth="390.0" text="0" />
+                     </children>
+                  </VBox>
+                  <VBox spacing="7.0" GridPane.columnIndex="0" GridPane.columnSpan="2" GridPane.rowIndex="2">
+                     <children>
+                        <Label text="صورة القسم" />
+                        <HBox alignment="CENTER_RIGHT" spacing="10.0">
+                           <children>
+                              <TextField fx:id="txt_sectionImagePath" alignment="CENTER" nodeOrientation="LEFT_TO_RIGHT" prefHeight="42.0" prefWidth="730.0" HBox.hgrow="ALWAYS" />
+                              <Button fx:id="btn_browse" mnemonicParsing="false" onAction="#btnBrowse" prefHeight="42.0" text="اختيار">
+                                 <graphic>
+                                    <ImageView fitHeight="22.0" fitWidth="24.0" pickOnBounds="true" preserveRatio="true">
+                                       <image>
+                                          <Image url="@../images/add-picture-icon-15.png" />
+                                       </image>
+                                    </ImageView>
+                                 </graphic>
+                              </Button>
+                           </children>
+                        </HBox>
+                     </children>
+                  </VBox>
+               </children>
+            </GridPane>
+            <Label fx:id="lbl_message" alignment="CENTER" contentDisplay="CENTER" minHeight="30.0" prefHeight="34.0" prefWidth="720.0" styleClass="main-data-message" />
+            <HBox alignment="CENTER" maxWidth="880.0" spacing="14.0">
+               <children>
+                  <Region HBox.hgrow="ALWAYS" />
+                  <Button fx:id="btn_add" mnemonicParsing="false" onAction="#addBtn" prefHeight="48.0" prefWidth="165.0" text="إضافة">
+                     <font>
+                        <Font name="System Bold" size="18.0" />
+                     </font>
+                     <graphic>
+                        <ImageView fitHeight="30.0" fitWidth="32.0" pickOnBounds="true" preserveRatio="true">
+                           <image>
+                              <Image url="@../images/add-picture-icon-15.png" />
+                           </image>
+                        </ImageView>
+                     </graphic>
+                  </Button>
+                  <Button fx:id="btn_edit" mnemonicParsing="false" onAction="#editButton" prefHeight="48.0" prefWidth="165.0" text="تعديل">
+                     <font>
+                        <Font name="System Bold" size="18.0" />
+                     </font>
+                     <graphic>
+                        <ImageView fitHeight="30.0" fitWidth="32.0" pickOnBounds="true" preserveRatio="true">
+                           <image>
+                              <Image url="@../images/edit%20png%20icon.png" />
+                           </image>
+                        </ImageView>
+                     </graphic>
+                  </Button>
+                  <Region HBox.hgrow="ALWAYS" />
+               </children>
+            </HBox>
+            <VBox maxWidth="880.0" spacing="8.0">
+               <children>
+                  <Label text="ملخص الأقسام" />
+                  <TableView fx:id="table_section" editable="false" focusTraversable="false" nodeOrientation="RIGHT_TO_LEFT" prefHeight="230.0" prefWidth="880.0">
+                    <columns>
+                      <TableColumn fx:id="col_sectionName" prefWidth="155.0" text="اسم القسم" />
+                      <TableColumn fx:id="col_deviceCount" prefWidth="100.0" text="عدد الأجهزة" />
+                      <TableColumn fx:id="col_workingHours" prefWidth="115.0" text="ساعات التشغيل" />
+                      <TableColumn fx:id="col_sectionSinglePrice" prefWidth="100.0" text="سعر الساعة" />
+                      <TableColumn fx:id="col_sectionMultiPrice" prefWidth="105.0" text="سعر المالتي" />
+                      <TableColumn fx:id="col_sectionGamePrice" prefWidth="100.0" text="سعر الجيم" />
+                      <TableColumn fx:id="col_sectionImgPath" prefWidth="200.0" text="الصورة" />
+                    </columns>
+                  </TableView>
+               </children>
+            </VBox>
+         </children>
+      </VBox>
+   </center>
+</BorderPane>

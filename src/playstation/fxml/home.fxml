@@ -1,0 +1,477 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.FlowPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane nodeOrientation="RIGHT_TO_LEFT" prefHeight="720.0" prefWidth="1280.0" styleClass="dashboard-root" stylesheets="@../dashboard.css" xmlns="http://javafx.com/javafx/11.0.2" xmlns:fx="http://javafx.com/fxml/1" fx:controller="playstation.controller.homeController">
+   <top>
+      <HBox alignment="CENTER" spacing="18.0" styleClass="top-bar" BorderPane.alignment="CENTER">
+         <padding>
+            <Insets bottom="14.0" left="26.0" right="26.0" top="14.0" />
+         </padding>
+         <children>
+            <ImageView fitHeight="42.0" fitWidth="48.0" preserveRatio="true">
+               <image>
+                  <Image url="@../images/playstion-icon.png" />
+               </image>
+            </ImageView>
+            <VBox spacing="2.0">
+               <children>
+                  <Label styleClass="meta-label" text="الشركة" />
+                  <Label fx:id="lbl_companyName" styleClass="company-label" text="MO SALAH" />
+               </children>
+            </VBox>
+            <Region HBox.hgrow="ALWAYS" />
+            <Label styleClass="strong-label" text="الخزينة" />
+            <ComboBox fx:id="comboSafe" styleClass="safe-combo" />
+            <VBox alignment="CENTER_RIGHT" spacing="2.0">
+               <children>
+                  <Label styleClass="meta-label" text="المستخدم" />
+                  <Label fx:id="lbl_activeUser" styleClass="strong-label" text="MO SALAH" />
+               </children>
+            </VBox>
+         </children>
+      </HBox>
+   </top>
+   <center>
+      <ScrollPane fitToWidth="true" hbarPolicy="NEVER" styleClass="content-scroll" BorderPane.alignment="CENTER">
+         <content>
+            <VBox spacing="20.0">
+               <padding>
+                  <Insets bottom="30.0" left="30.0" right="30.0" top="30.0" />
+               </padding>
+               <children>
+                  <HBox alignment="CENTER_RIGHT" spacing="22.0" styleClass="hero-panel">
+                     <padding>
+                        <Insets bottom="24.0" left="26.0" right="26.0" top="24.0" />
+                     </padding>
+                     <children>
+                        <ImageView fitHeight="72.0" fitWidth="86.0" preserveRatio="true">
+                           <image>
+                              <Image url="@../images/playstion5.png" />
+                           </image>
+                        </ImageView>
+                        <VBox spacing="7.0" HBox.hgrow="ALWAYS">
+                           <children>
+                              <Label styleClass="hero-title" text="لوحة التحكم الرئيسية" />
+                              <Label styleClass="hero-subtitle" text="كل أقسام التشغيل والحسابات والتقارير مرتبة للوصول السريع" />
+                           </children>
+                        </VBox>
+                     </children>
+                  </HBox>
+
+                  <VBox fx:id="menuBar" spacing="18.0" styleClass="dashboard-menu">
+                     <children>
+                        <VBox spacing="12.0" styleClass="category-panel">
+                           <padding>
+                              <Insets bottom="18.0" left="18.0" right="18.0" top="18.0" />
+                           </padding>
+                           <children>
+                              <VBox spacing="3.0">
+                                 <children>
+                                    <Label styleClass="category-title" text="التشغيل اليومي" />
+                                    <Label styleClass="category-subtitle" text="الشاشات المستخدمة أثناء العمل المباشر" />
+                                 </children>
+                              </VBox>
+                              <FlowPane alignment="TOP_RIGHT" hgap="12.0" nodeOrientation="RIGHT_TO_LEFT" prefWrapLength="1120.0" vgap="12.0">
+                                 <children>
+                                    <Button contentDisplay="TOP" mnemonicParsing="false" onAction="#openControlWindow" styleClass="dash-button" text="دخول النظام" textAlignment="CENTER" wrapText="true">
+                                       <graphic>
+                                          <ImageView fitHeight="34.0" fitWidth="40.0" preserveRatio="true">
+                                             <image>
+                                                <Image url="@../images/games.png" />
+                                             </image>
+                                          </ImageView>
+                                       </graphic>
+                                    </Button>
+                                    <Button contentDisplay="TOP" mnemonicParsing="false" onAction="#openLiveWindow" styleClass="dash-button" text="فاتورة بيع" textAlignment="CENTER" wrapText="true">
+                                       <graphic>
+                                          <ImageView fitHeight="34.0" fitWidth="40.0" preserveRatio="true">
+                                             <image>
+                                                <Image url="@../images/receip.png" />
+                                             </image>
+                                          </ImageView>
+                                       </graphic>
+                                    </Button>
+                                    <Button contentDisplay="TOP" mnemonicParsing="false" onAction="#openTableWindo" styleClass="dash-button" text="الطاولات" textAlignment="CENTER" wrapText="true">
+                                       <graphic>
+                                          <ImageView fitHeight="34.0" fitWidth="40.0" preserveRatio="true">
+                                             <image>
+                                                <Image url="@../images/table.png" />
+                                             </image>
+                                          </ImageView>
+                                       </graphic>
+                                    </Button>
+                                 </children>
+                              </FlowPane>
+                           </children>
+                        </VBox>
+
+                        <VBox spacing="12.0" styleClass="category-panel">
+                           <padding>
+                              <Insets bottom="18.0" left="18.0" right="18.0" top="18.0" />
+                           </padding>
+                           <children>
+                              <VBox spacing="3.0">
+                                 <children>
+                                    <Label styleClass="category-title" text="الكافيه والمشتريات" />
+                                    <Label styleClass="category-subtitle" text="إدارة الأصناف والمشتريات والباركود" />
+                                 </children>
+                              </VBox>
+                              <FlowPane alignment="TOP_RIGHT" hgap="12.0" nodeOrientation="RIGHT_TO_LEFT" prefWrapLength="1120.0" vgap="12.0">
+                                 <children>
+                                    <Button contentDisplay="TOP" mnemonicParsing="false" onAction="#openBuyGoodsCafeWindow" styleClass="dash-button" text="فاتورة شراء" textAlignment="CENTER" wrapText="true">
+                                       <graphic>
+                                          <ImageView fitHeight="34.0" fitWidth="40.0" preserveRatio="true">
+                                             <image>
+                                                <Image url="@../images/buy.png" />
+                                             </image>
+                                          </ImageView>
+                                       </graphic>
+                                    </Button>
+                                    <Button contentDisplay="TOP" mnemonicParsing="false" onAction="#openCafeItemWindow" styleClass="dash-button" text="الأصناف" textAlignment="CENTER" wrapText="true">
+                                       <graphic>
+                                          <ImageView fitHeight="34.0" fitWidth="40.0" preserveRatio="true">
+                                             <image>
+                                                <Image url="@../images/cafe.png" />
+                                             </image>
+                                          </ImageView>
+                                       </graphic>
+                                    </Button>
+                                    <Button contentDisplay="TOP" mnemonicParsing="false" onAction="#openCafeSectionWindow" styleClass="dash-button" text="أقسام الكافيه" textAlignment="CENTER" wrapText="true">
+                                       <graphic>
+                                          <ImageView fitHeight="34.0" fitWidth="40.0" preserveRatio="true">
+                                             <image>
+                                                <Image url="@../images/department-icon-21.png" />
+                                             </image>
+                                          </ImageView>
+                                       </graphic>
+                                    </Button>
+                                    <Button contentDisplay="TOP" mnemonicParsing="false" onAction="#openBarCodeWindow" styleClass="dash-button" text="طباعة الباركود" textAlignment="CENTER" wrapText="true">
+                                       <graphic>
+                                          <ImageView fitHeight="34.0" fitWidth="40.0" preserveRatio="true">
+                                             <image>
+                                                <Image url="@../images/print.png" />
+                                             </image>
+                                          </ImageView>
+                                       </graphic>
+                                    </Button>
+                                 </children>
+                              </FlowPane>
+                           </children>
+                        </VBox>
+
+                        <VBox spacing="12.0" styleClass="category-panel">
+                           <padding>
+                              <Insets bottom="18.0" left="18.0" right="18.0" top="18.0" />
+                           </padding>
+                           <children>
+                              <VBox spacing="3.0">
+                                 <children>
+                                    <Label styleClass="category-title" text="المخازن والموردين" />
+                                    <Label styleClass="category-subtitle" text="رصيد المخزن والجرد وحسابات الموردين" />
+                                 </children>
+                              </VBox>
+                              <FlowPane alignment="TOP_RIGHT" hgap="12.0" nodeOrientation="RIGHT_TO_LEFT" prefWrapLength="1120.0" vgap="12.0">
+                                 <children>
+                                    <Button contentDisplay="TOP" mnemonicParsing="false" onAction="#openRepositoryWindow" styleClass="dash-button" text="المخازن" textAlignment="CENTER" wrapText="true">
+                                       <graphic>
+                                          <ImageView fitHeight="34.0" fitWidth="40.0" preserveRatio="true">
+                                             <image>
+                                                <Image url="@../images/stc.png" />
+                                             </image>
+                                          </ImageView>
+                                       </graphic>
+                                    </Button>
+                                    <Button contentDisplay="TOP" mnemonicParsing="false" onAction="#StockTaking" styleClass="dash-button" text="جرد المخزن" textAlignment="CENTER" wrapText="true">
+                                       <graphic>
+                                          <ImageView fitHeight="34.0" fitWidth="40.0" preserveRatio="true">
+                                             <image>
+                                                <Image url="@../images/search-flat.png" />
+                                             </image>
+                                          </ImageView>
+                                       </graphic>
+                                    </Button>
+                                    <Button contentDisplay="TOP" mnemonicParsing="false" onAction="#openSupplierWindow" styleClass="dash-button" text="الموردين" textAlignment="CENTER" wrapText="true">
+                                       <graphic>
+                                          <ImageView fitHeight="34.0" fitWidth="40.0" preserveRatio="true">
+                                             <image>
+                                                <Image url="@../images/suppliers.png" />
+                                             </image>
+                                          </ImageView>
+                                       </graphic>
+                                    </Button>
+                                 </children>
+                              </FlowPane>
+                           </children>
+                        </VBox>
+
+                        <VBox spacing="12.0" styleClass="category-panel">
+                           <padding>
+                              <Insets bottom="18.0" left="18.0" right="18.0" top="18.0" />
+                           </padding>
+                           <children>
+                              <VBox spacing="3.0">
+                                 <children>
+                                    <Label styleClass="category-title" text="الخزينة" />
+                                    <Label styleClass="category-subtitle" text="استلام وصرف النقدية واستعلام الخزائن" />
+                                 </children>
+                              </VBox>
+                              <FlowPane alignment="TOP_RIGHT" hgap="12.0" nodeOrientation="RIGHT_TO_LEFT" prefWrapLength="1120.0" vgap="12.0">
+                                 <children>
+                                    <Button contentDisplay="TOP" mnemonicParsing="false" onAction="#openSafeWindow" styleClass="dash-button" text="الخزائن" textAlignment="CENTER" wrapText="true">
+                                       <graphic>
+                                          <ImageView fitHeight="34.0" fitWidth="40.0" preserveRatio="true">
+                                             <image>
+                                                <Image url="@../images/safe.png" />
+                                             </image>
+                                          </ImageView>
+                                       </graphic>
+                                    </Button>
+                                    <Button contentDisplay="TOP" mnemonicParsing="false" onAction="#showingMoneyInSave" styleClass="dash-button" text="استعلام الخزائن" textAlignment="CENTER" wrapText="true">
+                                       <graphic>
+                                          <ImageView fitHeight="34.0" fitWidth="40.0" preserveRatio="true">
+                                             <image>
+                                                <Image url="@../images/wallet.png" />
+                                             </image>
+                                          </ImageView>
+                                       </graphic>
+                                    </Button>
+                                    <Button contentDisplay="TOP" mnemonicParsing="false" onAction="#ReceivingMoneyInSave" styleClass="dash-button" text="استلام نقدية" textAlignment="CENTER" wrapText="true">
+                                       <graphic>
+                                          <ImageView fitHeight="34.0" fitWidth="40.0" preserveRatio="true">
+                                             <image>
+                                                <Image url="@../images/wallet.png" />
+                                             </image>
+                                          </ImageView>
+                                       </graphic>
+                                    </Button>
+                                    <Button contentDisplay="TOP" mnemonicParsing="false" onAction="#outMoneyTo" styleClass="dash-button" text="صرف نقدية" textAlignment="CENTER" wrapText="true">
+                                       <graphic>
+                                          <ImageView fitHeight="34.0" fitWidth="40.0" preserveRatio="true">
+                                             <image>
+                                                <Image url="@../images/payMoney.png" />
+                                             </image>
+                                          </ImageView>
+                                       </graphic>
+                                    </Button>
+                                    <Button contentDisplay="TOP" managed="false" mnemonicParsing="false" onAction="#openAddcustomerWindow" styleClass="dash-button" text="عميل جديد" textAlignment="CENTER" visible="false" wrapText="true">
+                                       <graphic>
+                                          <ImageView fitHeight="34.0" fitWidth="40.0" preserveRatio="true">
+                                             <image>
+                                                <Image url="@../images/manager-4-256.png" />
+                                             </image>
+                                          </ImageView>
+                                       </graphic>
+                                    </Button>
+                                    <Button contentDisplay="TOP" managed="false" mnemonicParsing="false" onAction="#openPlayerAccountWindow" styleClass="dash-button" text="حساب عميل" textAlignment="CENTER" visible="false" wrapText="true">
+                                       <graphic>
+                                          <ImageView fitHeight="34.0" fitWidth="40.0" preserveRatio="true">
+                                             <image>
+                                                <Image url="@../images/accounts.png" />
+                                             </image>
+                                          </ImageView>
+                                       </graphic>
+                                    </Button>
+                                 </children>
+                              </FlowPane>
+                           </children>
+                        </VBox>
+
+                        <VBox spacing="12.0" styleClass="category-panel">
+                           <padding>
+                              <Insets bottom="18.0" left="18.0" right="18.0" top="18.0" />
+                           </padding>
+                           <children>
+                              <VBox spacing="3.0">
+                                 <children>
+                                    <Label styleClass="category-title" text="الإعدادات والبيانات الأساسية" />
+                                    <Label styleClass="category-subtitle" text="تعريف بيانات المحل والغرف والأجهزة والمستخدمين" />
+                                 </children>
+                              </VBox>
+                              <FlowPane alignment="TOP_RIGHT" hgap="12.0" nodeOrientation="RIGHT_TO_LEFT" prefWrapLength="1120.0" vgap="12.0">
+                                 <children>
+                                    <Button contentDisplay="TOP" mnemonicParsing="false" onAction="#openMainDataWindow" styleClass="dash-button" text="بيانات المحل" textAlignment="CENTER" wrapText="true">
+                                       <graphic>
+                                          <ImageView fitHeight="34.0" fitWidth="40.0" preserveRatio="true">
+                                             <image>
+                                                <Image url="@../images/mainInstruction.png" />
+                                             </image>
+                                          </ImageView>
+                                       </graphic>
+                                    </Button>
+                                    <Button contentDisplay="TOP" mnemonicParsing="false" onAction="#openUserWindow" styleClass="dash-button" text="المستخدمين" textAlignment="CENTER" wrapText="true">
+                                       <graphic>
+                                          <ImageView fitHeight="34.0" fitWidth="40.0" preserveRatio="true">
+                                             <image>
+                                                <Image url="@../images/user-ic.png" />
+                                             </image>
+                                          </ImageView>
+                                       </graphic>
+                                    </Button>
+                                    <Button contentDisplay="TOP" mnemonicParsing="false" onAction="#openSectionWindow" styleClass="dash-button" text="الأقسام" textAlignment="CENTER" wrapText="true">
+                                       <graphic>
+                                          <ImageView fitHeight="34.0" fitWidth="40.0" preserveRatio="true">
+                                             <image>
+                                                <Image url="@../images/department-icon-21.png" />
+                                             </image>
+                                          </ImageView>
+                                       </graphic>
+                                    </Button>
+                                    <Button contentDisplay="TOP" mnemonicParsing="false" onAction="#openroomAdminWindow" styleClass="dash-button" text="الغرف" textAlignment="CENTER" wrapText="true">
+                                       <graphic>
+                                          <ImageView fitHeight="34.0" fitWidth="40.0" preserveRatio="true">
+                                             <image>
+                                                <Image url="@../images/room.png" />
+                                             </image>
+                                          </ImageView>
+                                       </graphic>
+                                    </Button>
+                                    <Button contentDisplay="TOP" mnemonicParsing="false" onAction="#openOfferWindowWindow" styleClass="dash-button" text="العروض" textAlignment="CENTER" wrapText="true">
+                                       <graphic>
+                                          <ImageView fitHeight="34.0" fitWidth="40.0" preserveRatio="true">
+                                             <image>
+                                                <Image url="@../images/vip-icon-16x16-21.png" />
+                                             </image>
+                                          </ImageView>
+                                       </graphic>
+                                    </Button>
+                                    <Button contentDisplay="TOP" mnemonicParsing="false" onAction="#openNewDeviceWindow" styleClass="dash-button" text="الأجهزة" textAlignment="CENTER" wrapText="true">
+                                       <graphic>
+                                          <ImageView fitHeight="34.0" fitWidth="40.0" preserveRatio="true">
+                                             <image>
+                                                <Image url="@../images/coontolUnit.png" />
+                                             </image>
+                                          </ImageView>
+                                       </graphic>
+                                    </Button>
+                                    <Button contentDisplay="TOP" managed="false" mnemonicParsing="false" onAction="#openequimpentWindow" styleClass="dash-button" text="الأدوات" textAlignment="CENTER" visible="false" wrapText="true">
+                                       <graphic>
+                                          <ImageView fitHeight="34.0" fitWidth="40.0" preserveRatio="true">
+                                             <image>
+                                                <Image url="@../images/equimpent.png" />
+                                             </image>
+                                          </ImageView>
+                                       </graphic>
+                                    </Button>
+                                    <Button contentDisplay="TOP" mnemonicParsing="false" onAction="#openNewFatherWindow" styleClass="dash-button" text="الأب" textAlignment="CENTER" wrapText="true">
+                                       <graphic>
+                                          <ImageView fitHeight="34.0" fitWidth="40.0" preserveRatio="true">
+                                             <image>
+                                                <Image url="@../images/setting.png" />
+                                             </image>
+                                          </ImageView>
+                                       </graphic>
+                                    </Button>
+                                    <Button contentDisplay="TOP" mnemonicParsing="false" onAction="#openNewSonWindow" styleClass="dash-button" text="الابن" textAlignment="CENTER" wrapText="true">
+                                       <graphic>
+                                          <ImageView fitHeight="34.0" fitWidth="40.0" preserveRatio="true">
+                                             <image>
+                                                <Image url="@../images/setting.png" />
+                                             </image>
+                                          </ImageView>
+                                       </graphic>
+                                    </Button>
+                                 </children>
+                              </FlowPane>
+                           </children>
+                        </VBox>
+
+                        <VBox spacing="12.0" styleClass="category-panel">
+                           <padding>
+                              <Insets bottom="18.0" left="18.0" right="18.0" top="18.0" />
+                           </padding>
+                           <children>
+                              <VBox spacing="3.0">
+                                 <children>
+                                    <Label styleClass="category-title" text="التقارير والتحليل" />
+                                    <Label styleClass="category-subtitle" text="تقارير المبيعات والأجهزة والمصروفات والأرباح" />
+                                 </children>
+                              </VBox>
+                              <FlowPane alignment="TOP_RIGHT" hgap="12.0" nodeOrientation="RIGHT_TO_LEFT" prefWrapLength="1120.0" vgap="12.0">
+                                 <children>
+                                    <Button contentDisplay="TOP" mnemonicParsing="false" onAction="#openDetailedReportWindo" styleClass="dash-button" text="تقرير ملخص" textAlignment="CENTER" wrapText="true">
+                                       <graphic>
+                                          <ImageView fitHeight="34.0" fitWidth="40.0" preserveRatio="true">
+                                             <image>
+                                                <Image url="@../images/print.png" />
+                                             </image>
+                                          </ImageView>
+                                       </graphic>
+                                    </Button>
+                                    <Button contentDisplay="TOP" mnemonicParsing="false" onAction="#openReportAboutEachDevice" styleClass="dash-button" text="تقرير كل جهاز" textAlignment="CENTER" wrapText="true">
+                                       <graphic>
+                                          <ImageView fitHeight="34.0" fitWidth="40.0" preserveRatio="true">
+                                             <image>
+                                                <Image url="@../images/stop-watch.png" />
+                                             </image>
+                                          </ImageView>
+                                       </graphic>
+                                    </Button>
+                                    <Button contentDisplay="TOP" mnemonicParsing="false" onAction="#openProductSalesAndRevenueAnalysis" styleClass="dash-button" text="تحليل المبيعات" textAlignment="CENTER" wrapText="true">
+                                       <graphic>
+                                          <ImageView fitHeight="34.0" fitWidth="40.0" preserveRatio="true">
+                                             <image>
+                                                <Image url="@../images/receip.png" />
+                                             </image>
+                                          </ImageView>
+                                       </graphic>
+                                    </Button>
+                                    <Button contentDisplay="TOP" mnemonicParsing="false" onAction="#openProfitReceiptWindow" styleClass="dash-button" text="أرباح فواتير البيع" textAlignment="CENTER" wrapText="true">
+                                       <graphic>
+                                          <ImageView fitHeight="34.0" fitWidth="40.0" preserveRatio="true">
+                                             <image>
+                                                <Image url="@../images/wins.png" />
+                                             </image>
+                                          </ImageView>
+                                       </graphic>
+                                    </Button>
+                                    <Button contentDisplay="TOP" mnemonicParsing="false" onAction="#openAllBuyReceipt" styleClass="dash-button" text="فواتير الشراء" textAlignment="CENTER" wrapText="true">
+                                       <graphic>
+                                          <ImageView fitHeight="34.0" fitWidth="40.0" preserveRatio="true">
+                                             <image>
+                                                <Image url="@../images/buy.png" />
+                                             </image>
+                                          </ImageView>
+                                       </graphic>
+                                    </Button>
+                                    <Button contentDisplay="TOP" mnemonicParsing="false" onAction="#openBarAccountSummary" styleClass="dash-button" text="كشف المصروفات" textAlignment="CENTER" wrapText="true">
+                                       <graphic>
+                                          <ImageView fitHeight="34.0" fitWidth="40.0" preserveRatio="true">
+                                             <image>
+                                                <Image url="@../images/accounts.png" />
+                                             </image>
+                                          </ImageView>
+                                       </graphic>
+                                    </Button>
+                                    <Button contentDisplay="TOP" mnemonicParsing="false" onAction="#openGameSectionReportWindo" styleClass="dash-button" text="تقرير صالة الألعاب" textAlignment="CENTER" wrapText="true">
+                                       <graphic>
+                                          <ImageView fitHeight="34.0" fitWidth="40.0" preserveRatio="true">
+                                             <image>
+                                                <Image url="@../images/playstion-icon.png" />
+                                             </image>
+                                          </ImageView>
+                                       </graphic>
+                                    </Button>
+                                 </children>
+                              </FlowPane>
+                           </children>
+                        </VBox>
+                     </children>
+                  </VBox>
+               </children>
+            </VBox>
+         </content>
+      </ScrollPane>
+   </center>
+</BorderPane>

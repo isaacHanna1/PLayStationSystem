@@ -1,0 +1,201 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Created with Jaspersoft Studio version 6.6.0.final using JasperReports Library version 6.6.0  -->
+<jasperReport language="java" xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="ProductSalesAndRevenueAnalysis" pageWidth="595" pageHeight="842" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="7cab9964-e07d-4480-8162-a44a7d0b7545">
+	<property name="com.jaspersoft.studio.data.sql.tables" value=""/>
+	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="revenue"/>
+	<style name="Table_TH" mode="Opaque" backcolor="#F0F8FF">
+		<box>
+			<topPen lineWidth="0.5" lineColor="#000000"/>
+			<bottomPen lineWidth="0.5" lineColor="#000000"/>
+		</box>
+	</style>
+	<style name="Table_CH" mode="Opaque" backcolor="#BFE1FF">
+		<box>
+			<topPen lineWidth="0.5" lineColor="#000000"/>
+			<bottomPen lineWidth="0.5" lineColor="#000000"/>
+		</box>
+	</style>
+	<style name="Table_TD" mode="Opaque" backcolor="#FFFFFF">
+		<box>
+			<topPen lineWidth="0.5" lineColor="#000000"/>
+			<bottomPen lineWidth="0.5" lineColor="#000000"/>
+		</box>
+	</style>
+	<subDataset name="Dataset1" uuid="190232cb-68cd-41ad-ade4-be7cb6e1e463">
+		<property name="com.jaspersoft.studio.data.defaultdataadapter" value="revenue"/>
+		<property name="com.jaspersoft.studio.data.sql.tables" value=""/>
+		<parameter name="from_Date" class="java.util.Date"/>
+		<parameter name="to_Date" class="java.lang.String"/>
+		<queryString>
+			<![CDATA[SELECT 
+    cafeitem.item_name, 
+    cafeitem.itemPrice, 
+    SUM(customerreceiptdetailedinfo.quantity) AS quantity, 
+    SUM(customerreceiptdetailedinfo.quantity * customerreceiptdetailedinfo.payPrice) AS total 
+FROM 
+    cafeitem 
+JOIN 
+    customerreceiptdetailedinfo 
+    ON cafeitem.itemCode = customerreceiptdetailedinfo.itemCode 
+JOIN 
+    customerreceiptmaininfo 
+    ON customerreceiptmaininfo.receiptNumber = customerreceiptdetailedinfo.receiptNumber 
+WHERE 
+    customerreceiptmaininfo.date <= $P{to_Date} 
+    AND customerreceiptmaininfo.date >= $P{from_Date} 
+GROUP BY 
+    cafeitem.item_name, 
+    cafeitem.itemPrice order By     cafeitem.item_name
+]]>
+		</queryString>
+		<field name="item_name" class="java.lang.String">
+			<property name="com.jaspersoft.studio.field.label" value="item_name"/>
+			<property name="com.jaspersoft.studio.field.tree.path" value="cafeitem"/>
+		</field>
+		<field name="itemPrice" class="java.lang.Float">
+			<property name="com.jaspersoft.studio.field.label" value="itemPrice"/>
+			<property name="com.jaspersoft.studio.field.tree.path" value="cafeitem"/>
+		</field>
+		<field name="quantity" class="java.lang.Double">
+			<property name="com.jaspersoft.studio.field.label" value="quantity"/>
+		</field>
+		<field name="total" class="java.lang.Double">
+			<property name="com.jaspersoft.studio.field.label" value="total"/>
+		</field>
+	</subDataset>
+	<parameter name="companyName" class="java.lang.String"/>
+	<parameter name="shopInfoLine" class="java.lang.String"/>
+	<queryString language="SQL">
+		<![CDATA[]]>
+	</queryString>
+	<background>
+		<band splitType="Stretch"/>
+	</background>
+	<title>
+		<band height="83" splitType="Stretch">
+			<staticText>
+				<reportElement x="100" y="10" width="340" height="30" uuid="6cb78625-1dd2-4609-b243-c7bfe4b027cd"/>
+				<textElement textAlignment="Center">
+					<font size="18"/>
+				</textElement>
+				<text><![CDATA[تحليل مبيعات وإيرادات المنتجات
+
+
+
+
+
+]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="165" y="42" width="210" height="20" uuid="4769f58b-2b78-4e10-bcb1-7694b9ae3585"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="16" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{companyName}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="105" y="64" width="330" height="18" uuid="6fd78ea0-39a0-420e-8095-4c1aeed49e5d"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="10" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{shopInfoLine}]]></textFieldExpression>
+			</textField>
+		</band>
+	</title>
+	<detail>
+		<band height="186" splitType="Stretch">
+			<frame>
+				<reportElement x="2" y="50" width="550" height="90" uuid="d9f81774-e951-4c28-a8d6-56005afc0366"/>
+				<componentElement>
+					<reportElement x="0" y="0" width="550" height="90" uuid="334ed85e-947d-4da0-9a26-d3655d1147b5">
+						<property name="com.jaspersoft.studio.layout" value="com.jaspersoft.studio.editor.layout.VerticalRowLayout"/>
+						<property name="com.jaspersoft.studio.table.style.table_header" value="Table_TH"/>
+						<property name="com.jaspersoft.studio.table.style.column_header" value="Table_CH"/>
+						<property name="com.jaspersoft.studio.table.style.detail" value="Table_TD"/>
+					</reportElement>
+					<jr:table xmlns:jr="http://jasperreports.sourceforge.net/jasperreports/components" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports/components http://jasperreports.sourceforge.net/xsd/components.xsd">
+						<datasetRun subDataset="Dataset1" uuid="ecf4ebc7-0f79-43e6-b640-32ddd399561f">
+							<connectionExpression><![CDATA[$P{REPORT_CONNECTION}]]></connectionExpression>
+						</datasetRun>
+						<jr:column width="80" uuid="2a4066f8-d204-4bf4-940c-967b54a62ff0">
+							<property name="com.jaspersoft.studio.components.table.model.column.name" value="Column1"/>
+							<jr:tableHeader style="Table_TH" height="30" rowSpan="1">
+								<staticText>
+									<reportElement x="0" y="0" width="80" height="30" uuid="9fc1ed28-3e8e-4a0f-9937-c8c9ab14bdd7"/>
+									<textElement textAlignment="Center">
+										<font size="18"/>
+									</textElement>
+									<text><![CDATA[ج]]></text>
+								</staticText>
+							</jr:tableHeader>
+							<jr:detailCell style="Table_TD" height="30">
+								<textField>
+									<reportElement x="0" y="0" width="80" height="30" uuid="b0748ce8-010e-420f-88ba-dd55e86e0a36"/>
+									<textElement textAlignment="Center"/>
+									<textFieldExpression><![CDATA[$F{total}]]></textFieldExpression>
+								</textField>
+							</jr:detailCell>
+						</jr:column>
+						<jr:column width="130" uuid="8d625652-f8c0-4bb7-b513-addfc54a26bf">
+							<property name="com.jaspersoft.studio.components.table.model.column.name" value="Column2"/>
+							<jr:tableHeader style="Table_TH" height="30" rowSpan="1">
+								<staticText>
+									<reportElement x="0" y="0" width="130" height="30" uuid="81a159ca-6c2b-4b80-8c67-e9f42632d029"/>
+									<textElement textAlignment="Center">
+										<font size="18"/>
+									</textElement>
+									<text><![CDATA[س]]></text>
+								</staticText>
+							</jr:tableHeader>
+							<jr:detailCell style="Table_TD" height="30">
+								<textField>
+									<reportElement x="0" y="0" width="130" height="30" uuid="182112b8-6107-4bb6-a209-1a9c19521d00"/>
+									<textElement textAlignment="Center"/>
+									<textFieldExpression><![CDATA[$F{itemPrice}]]></textFieldExpression>
+								</textField>
+							</jr:detailCell>
+						</jr:column>
+						<jr:column width="150" uuid="a721ab6e-47f8-423b-ac55-b7d923cd71f5">
+							<property name="com.jaspersoft.studio.components.table.model.column.name" value="Column3"/>
+							<jr:tableHeader style="Table_TH" height="30" rowSpan="1">
+								<staticText>
+									<reportElement x="0" y="0" width="150" height="30" uuid="4694b42f-8fb7-46aa-ad1f-46ac2cec7c71"/>
+									<textElement textAlignment="Center">
+										<font size="18"/>
+									</textElement>
+									<text><![CDATA[ك]]></text>
+								</staticText>
+							</jr:tableHeader>
+							<jr:detailCell style="Table_TD" height="30">
+								<textField>
+									<reportElement x="0" y="0" width="150" height="30" uuid="c8ed2edd-16f2-4d50-91bb-ea24a4de03b7"/>
+									<textElement textAlignment="Center"/>
+									<textFieldExpression><![CDATA[$F{quantity}]]></textFieldExpression>
+								</textField>
+							</jr:detailCell>
+						</jr:column>
+						<jr:column width="220" uuid="bb7ea684-68bb-4baa-81d0-6bf8f9cd88fe">
+							<property name="com.jaspersoft.studio.components.table.model.column.name" value="Column4"/>
+							<jr:tableHeader style="Table_TH" height="30" rowSpan="1">
+								<staticText>
+									<reportElement x="0" y="0" width="220" height="30" uuid="0e199325-f4f8-45f6-8bf6-b4c9a7b007c9"/>
+									<textElement textAlignment="Center">
+										<font size="18"/>
+									</textElement>
+									<text><![CDATA[اسم المنتج ]]></text>
+								</staticText>
+							</jr:tableHeader>
+							<jr:detailCell style="Table_TD" height="30">
+								<textField>
+									<reportElement x="0" y="0" width="220" height="30" uuid="3e812df2-7359-4a71-a0f9-d2c7fd83fde7"/>
+									<textElement textAlignment="Center"/>
+									<textFieldExpression><![CDATA[$F{item_name}]]></textFieldExpression>
+								</textField>
+							</jr:detailCell>
+						</jr:column>
+					</jr:table>
+				</componentElement>
+			</frame>
+		</band>
+	</detail>
+</jasperReport>
